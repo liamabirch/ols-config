@@ -1,0 +1,23 @@
+apiVersion: ols.openshift.io/v1alpha1
+kind: OLSConfig
+metadata:
+  name: cluster
+spec:
+  llm:
+    providers:
+      - name: red_hat_openshift_ai
+        type: rhoai_vllm
+        url: http://<your-model-name>-predictor.ols-backend.svc.cluster.local:8080/v1
+        credentialsSecretRef:
+          name: rhoai-api-keys
+        models:
+          - name: <your-model-name>
+            contextWindowSize: 4096
+            parameters:
+              maxTokensForResponse: 512
+              toolBudgetRatio: 0.1
+  ols:
+    defaultProvider: red_hat_openshift_ai
+    defaultModel: <your-model-name>
+    introspectionEnabled: false
+    logLevel: INFO
