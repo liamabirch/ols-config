@@ -1,0 +1,14 @@
+# Service account for Granite inference with token authentication.
+#
+# OPTIONAL pre-step (README Step 10a) — recommended before deploy.
+# REQUIRED during deploy (README Step 10 Screen 3): set Service account name
+#   to granite-lightspeed-client in the RHOAI deploy wizard.
+#
+# Apply in ols-backend (not openshift-lightspeed):
+#   oc apply -f granite-lightspeed-client-sa.yaml
+#
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: granite-lightspeed-client
+  namespace: ols-backend

@@ -1,3 +1,15 @@
+# OLSConfig template for Granite on RHOAI (HTTPS + token auth)
+#
+# Prerequisites:
+#   1. Granite deployed with "Require token authentication" enabled
+#   2. Secret rhoai-api-keys in openshift-lightspeed (key: apitoken = JWT from Model Serving)
+#   3. ConfigMap trusted-certs in openshift-lightspeed (see README Step 14a)
+#
+# Replace <your-model-name> with your InferenceService name (e.g. granite-8b)
+#
+# Apply: Installed Operators → OpenShift Lightspeed → OLSConfig → Create
+#    or: openshift-lightspeed → + → Import YAML
+#
 apiVersion: ols.openshift.io/v1alpha1
 kind: OLSConfig
 metadata:
@@ -7,7 +19,7 @@ spec:
     providers:
       - name: red_hat_openshift_ai
         type: rhoai_vllm
-        url: http://<your-model-name>-predictor.ols-backend.svc.cluster.local:8080/v1
+        url: https://<your-model-name>-predictor.ols-backend.svc.cluster.local:8443/v1
         credentialsSecretRef:
           name: rhoai-api-keys
         models:
@@ -17,6 +29,8 @@ spec:
               maxTokensForResponse: 512
               toolBudgetRatio: 0.1
   ols:
+    additionalCAConfigMapRef:
+      name: trusted-certs
     defaultProvider: red_hat_openshift_ai
     defaultModel: <your-model-name>
     introspectionEnabled: false
